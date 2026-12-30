@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>锅粥 · 隐私政策</title>
+<style>
+  :root {
+    --bg: #fbf6ec;
+    --card: #fffdf8;
+    --text: #2c2418;
+    --sub: #6b5b45;
+    --line: #eadfca;
+    --accent: #b5762a;
+    --accent-bg: #fdf3e1;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17140f;
+      --card: #201c15;
+      --text: #f0e7d6;
+      --sub: #b7a88f;
+      --line: #3a3226;
+      --accent: #e8b463;
+      --accent-bg: #2a2318;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.75 -apple-system, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 28px 20px 64px; }
+  header { text-align: center; padding: 8px 0 22px; }
+  header .logo {
+    width: 72px; height: 72px; border-radius: 18px; display: block; margin: 0 auto 12px;
+    background: var(--accent-bg); border: 1px solid var(--line); object-fit: cover;
+  }
+  h1 { font-size: 22px; margin: 0 0 6px; letter-spacing: .5px; }
+  .meta { color: var(--sub); font-size: 13px; margin: 0; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 18px 20px; margin: 14px 0;
+  }
+  h2 { font-size: 16px; margin: 0 0 8px; color: var(--accent); }
+  p { margin: 8px 0; }
+  ul { margin: 8px 0; padding-left: 1.25em; }
+  li { margin: 5px 0; }
+  .lead { font-size: 15.5px; }
+  .kv { width: 100%; border-collapse: collapse; margin: 6px 0 2px; font-size: 14px; }
+  .kv th, .kv td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .kv th { width: 34%; color: var(--sub); font-weight: 500; white-space: nowrap; }
+  .kv tr:last-child th, .kv tr:last-child td { border-bottom: 0; }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: 13px; background: var(--accent-bg); padding: 1px 5px; border-radius: 4px; }
+  .ok { color: #2f7d32; font-weight: 600; }
+  @media (prefers-color-scheme: dark) { .ok { color: #8fd694; } }
+  footer { color: var(--sub); font-size: 12.5px; text-align: center; margin-top: 26px; line-height: 1.9; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="logo" src="icon-1024.png" alt="锅粥">
+    <h1>「锅粥」隐私政策</h1>
+    <p class="meta">适用应用：锅粥（家庭加密记账）　·　应用包名：cn.guozhou.ledger　·　版本：v1.0　·　生效日期：2026 年 12 月 30 日</p>
+  </header>
+
+  <div class="card">
+    <h2>一、概述</h2>
+    <p class="lead">「锅粥」是一款面向家庭的<strong>本地加密记账</strong>工具，由个人开发者（华为开发者账号实名主体）独立开发并发布。</p>
+    <p>我们非常重视你的隐私。本应用的核心设计原则是：<strong>你的账本数据只保存在你自己的设备上，由你自己的主密码加密，开发者不收集、不读取、不上传、不共享你的任何账本数据。</strong></p>
+    <p>本应用<strong>不集成任何第三方 SDK</strong>（无广告、无统计分析、无崩溃上报、无推送、无社交登录），也不包含任何向开发者服务器发送数据的行为。</p>
+  </div>
+
+  <div class="card">
+    <h2>二、我们处理哪些信息</h2>
+    <table class="kv">
+      <tr>
+        <th>账本数据（账单流水、分类、预算、消费人、备注等）</th>
+        <td>仅保存在本机应用私有目录（应用沙箱）内，使用 <code>AES-256-GCM</code> 加密后写入；加密密钥由你设置的主密码经密钥派生（PBKDF2）得到。<span class="ok">不上传、不收集。</span>开发者无法解密，也无法获取。</td>
+      </tr>
+      <tr>
+        <th>主密码 / 解锁凭据</th>
+        <td>仅用于在本机派生账本密钥，<span class="ok">不离开本机</span>，开发者不保存、无法找回。开启「指纹 / 人脸解锁」后，账本密钥由系统 HUKS 密钥加密托管在本机，生物特征数据由操作系统管理，本应用不读取、不保存、不上传。</td>
+      </tr>
+      <tr>
+        <th>注册码 / 设备码</th>
+        <td>应用首次启动会在本机随机生成一个安装标识，并据此计算设备码；注册码校验完全在<strong>本机离线</strong>完成（数字签名验签），<span class="ok">不联网、不上传</span>。</td>
+      </tr>
+      <tr>
+        <th>同步源配置（可选）</th>
+        <td>仅当你主动开启 WebDAV 同步并填写服务器地址、账号、密码时使用。密码保存在本机安全存储中；加密后的账本快照仅上传到<strong>你自己指定的服务器</strong>（如坚果云、你自己的 NAS），<span class="ok">不经过开发者服务器</span>。</td>
+      </tr>
+      <tr>
+        <th>不收集的信息</th>
+        <td>本应用不收集、不申请访问：通讯录、短信、通话记录、位置、相机、麦克风、相册、日历、已安装应用列表、设备标识符（IMEI / OAID 等）、剪贴板内容。</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>三、申请的系统权限及用途</h2>
+    <table class="kv">
+      <tr>
+        <th><code>ohos.permission.INTERNET</code></th>
+        <td>仅在你主动配置并使用「WebDAV 同步」时，用于把你加密后的账本快照上传到你填写的 WebDAV 服务器，或从该服务器下载并合并。不用于广告、统计或任何其他用途；不向开发者或第三方发送数据。</td>
+      </tr>
+      <tr>
+        <th><code>ohos.permission.ACCESS_BIOMETRIC</code></th>
+        <td>仅在你开启「指纹 / 人脸解锁」后，用于调起系统生物识别验证你的身份以解锁账本。生物特征数据由系统安全模块管理，应用不接触原始生物特征数据。</td>
+      </tr>
+    </table>
+    <p style="color:var(--sub);font-size:13.5px;margin-top:10px">以上权限均非强制：不授予 INTERNET 仅影响同步功能，不授予 ACCESS_BIOMETRIC 仅影响生物识别解锁，均可改用主密码正常记账。</p>
+  </div>
+
+  <div class="card">
+    <h2>四、数据的存储、备份与删除</h2>
+    <ul>
+      <li><strong>存储位置</strong>：账本与配置保存在本机应用私有目录（应用沙箱）；账本密文文件为应用沙箱内的加密信封，配置为明文非敏感项。</li>
+      <li><strong>导出与备份</strong>：仅在你主动操作时，应用才会在本机生成加密账本文件（<code>.gzdb</code>）或加密备份文件，由你自行保管或放到你指定的位置。</li>
+      <li><strong>删除</strong>：在系统设置中清除应用数据或卸载本应用，即删除本机全部账本数据与配置；开发者<strong>不持有</strong>你的任何数据副本，因此无法代为删除或恢复。</li>
+      <li><strong>传输安全</strong>：WebDAV 同步使用你填写的服务器地址，建议使用 HTTPS；数据在离开设备前已完成加密。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>五、数据共享与第三方</h2>
+    <ul>
+      <li>本应用<strong>不向任何第三方出售、出租、共享、转让</strong>你的个人信息。</li>
+      <li>本应用不含第三方 SDK、广告组件、统计分析组件。</li>
+      <li>应用的下载、安装与更新由华为应用市场提供，应用市场自身可能按其隐私政策处理安装与使用统计信息，该部分适用华为应用市场的隐私政策，与本应用无关。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>六、未成年人保护</h2>
+    <p>本应用为家庭记账工具，不面向未成年人单独提供服务，也不会有意收集未成年人的个人信息（实际上本应用不收集任何人的个人信息）。</p>
+  </div>
+
+  <div class="card">
+    <h2>七、你的权利</h2>
+    <p>由于本应用不收集你的个人信息，开发者不持有你的数据，因此不存在「查询 / 更正 / 删除开发者所持个人信息」的场景。你对账本数据拥有完全控制权：可随时在应用内导出、修改、清空，或通过卸载应用彻底删除。你可以在系统设置中随时撤回已授予的权限。</p>
+  </div>
+
+  <div class="card">
+    <h2>八、隐私政策的更新</h2>
+    <p>如本政策发生变更，我们会在本页面更新内容并标注新的生效日期；重大变更会在应用更新说明中提示。继续使用本应用即表示你同意更新后的政策。</p>
+  </div>
+
+  <div class="card">
+    <h2>九、联系我们</h2>
+    <p>如对本隐私政策或本应用有任何疑问、意见或投诉，请通过以下方式联系开发者：</p>
+    <ul>
+      <li>联系邮箱：<strong>HT.Kuo@hotmail.com</strong></li>
+      <li>应用名称：锅粥（家庭加密记账）　应用包名：<code>cn.guozhou.ledger</code></li>
+    </ul>
+  </div>
+
+  <footer>
+    锅粥 · 家庭加密记账　—　锅里有粥，心里有数。<br>
+    本页面为纯静态页面，不加载任何第三方资源、不设置 Cookie、不进行任何访问统计。
+  </footer>
+</div>
+</body>
+</html>
